@@ -13,6 +13,17 @@ public class BrowserFactory {
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-popup-blocking");
+
+        // ОТКЛЮЧАЕМ DEVTOPS ДЛЯ ИЗБЕЖАНИЯ ОШИБОК
+        options.setExperimentalOption("excludeSwitches",
+                new String[]{"enable-automation", "enable-logging"});
+        options.setExperimentalOption("useAutomationExtension", false);
+        options.addArguments("--disable-blink-features=AutomationControlled");
+
+        // Отключаем логирование CDP
+        System.setProperty("webdriver.chrome.silentOutput", "true");
+        System.setProperty("webdriver.chrome.verboseLogging", "false");
+
         WebDriver driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         return driver;

@@ -1,9 +1,9 @@
 package com.stellar.burgers.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.TimeoutException;
 
 public class LoginPage extends BasePage {
 
@@ -34,36 +34,44 @@ public class LoginPage extends BasePage {
     private WebElement errorMessage;
 
     // Методы
+    @Step("Ввод email: {email}")
     public void setEmail(String email) {
         waitAndSendKeys(emailField, email);
     }
 
+    @Step("Ввод пароля")
     public void setPassword(String password) {
         waitAndSendKeys(passwordField, password);
     }
 
+    @Step("Клик по кнопке 'Войти'")
     public void clickLoginButton() {
         waitAndClick(loginButton);
     }
 
+    @Step("Клик по ссылке 'Зарегистрироваться'")
     public void clickRegisterLink() {
         waitAndClick(registerLink);
     }
 
+    @Step("Клик по ссылке 'Восстановить пароль'")
     public void clickForgotPasswordLink() {
         waitAndClick(forgotPasswordLink);
     }
 
+    @Step("Авторизация с email: {email}")
     public void login(String email, String password) {
         setEmail(email);
         setPassword(password);
         clickLoginButton();
     }
 
+    @Step("Проверка загрузки страницы входа")
     public boolean isLoginPageLoaded() {
         return isElementVisible(loginHeader);
     }
 
+    @Step("Получение текста ошибки")
     public String getErrorMessage() {
         if (isErrorDisplayed()) {
             return waitAndGetText(errorMessage);
@@ -71,6 +79,7 @@ public class LoginPage extends BasePage {
         return "";
     }
 
+    @Step("Проверка отображения ошибки")
     public boolean isErrorDisplayed() {
         return isElementVisibleWithTimeout(errorMessage, 3);
     }

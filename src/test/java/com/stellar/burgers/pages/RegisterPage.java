@@ -1,5 +1,6 @@
 package com.stellar.burgers.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -33,26 +34,32 @@ public class RegisterPage extends BasePage {
     private WebElement errorMessage;
 
     // Методы
+    @Step("Ввод имени: {name}")
     public void setName(String name) {
         waitAndSendKeys(nameField, name);
     }
 
+    @Step("Ввод email: {email}")
     public void setEmail(String email) {
         waitAndSendKeys(emailField, email);
     }
 
+    @Step("Ввод пароля")
     public void setPassword(String password) {
         waitAndSendKeys(passwordField, password);
     }
 
+    @Step("Клик по кнопке 'Зарегистрироваться'")
     public void clickRegisterButton() {
         waitAndClick(registerButton);
     }
 
+    @Step("Клик по ссылке 'Войти'")
     public void clickLoginLink() {
         waitAndClick(loginLink);
     }
 
+    @Step("Регистрация пользователя с именем: {name}, email: {email}")
     public void register(String name, String email, String password) {
         setName(name);
         setEmail(email);
@@ -60,10 +67,12 @@ public class RegisterPage extends BasePage {
         clickRegisterButton();
     }
 
+    @Step("Проверка загрузки страницы регистрации")
     public boolean isRegisterPageLoaded() {
         return isElementVisible(registerHeader);
     }
 
+    @Step("Получение текста ошибки")
     public String getErrorMessage() {
         if (isPasswordErrorDisplayed()) {
             return waitAndGetText(errorMessage);
@@ -71,6 +80,7 @@ public class RegisterPage extends BasePage {
         return "";
     }
 
+    @Step("Проверка отображения ошибки пароля")
     public boolean isPasswordErrorDisplayed() {
         return isElementVisibleWithTimeout(errorMessage, 3);
     }

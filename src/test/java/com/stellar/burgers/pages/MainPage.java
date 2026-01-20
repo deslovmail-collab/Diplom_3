@@ -1,5 +1,6 @@
 package com.stellar.burgers.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -37,10 +38,6 @@ public class MainPage extends BasePage {
     @FindBy(xpath = "//div[contains(@class, 'tab_tab__1SPyG') and ./span[text()='Начинки']]")
     private WebElement fillingsTab;
 
-    // Контейнер для скролла
-    @FindBy(className = "BurgerIngredients_ingredients__menuContainer__Xu3Mo")
-    private WebElement ingredientsContainer;
-
     // Заголовки разделов
     @FindBy(xpath = "//h2[text()='Булки']")
     private WebElement bunsSection;
@@ -52,41 +49,45 @@ public class MainPage extends BasePage {
     private WebElement fillingsSection;
 
     // Методы
+    @Step("Клик по кнопке 'Личный Кабинет'")
     public void clickPersonalAccountButton() {
         waitAndClick(personalAccountButton);
     }
 
+    @Step("Клик по кнопке 'Войти в аккаунт'")
     public void clickLoginButton() {
         waitAndClick(loginButton);
     }
 
+    @Step("Клик по кнопке 'Конструктор'")
     public void clickConstructorButton() {
         waitAndClick(constructorButton);
     }
 
+    @Step("Клик по кнопке 'Лента Заказов'")
     public void clickOrderFeedButton() {
         waitAndClick(orderFeedButton);
     }
 
+    @Step("Клик по табу 'Булки'")
     public void clickBunsTab() {
         waitAndClick(bunsTab);
-        // После клика ждем скролла к разделу
         waitUntilSectionIsVisible(bunsSection);
     }
 
+    @Step("Клик по табу 'Соусы'")
     public void clickSaucesTab() {
         waitAndClick(saucesTab);
-        // После клика ждем скролла к разделу
         waitUntilSectionIsVisible(saucesSection);
     }
 
+    @Step("Клик по табу 'Начинки'")
     public void clickFillingsTab() {
         waitAndClick(fillingsTab);
-        // После клика ждем скролла к разделу
         waitUntilSectionIsVisible(fillingsSection);
     }
 
-    // Метод для ожидания видимости раздела после скролла
+    @Step("Ожидание видимости раздела")
     private void waitUntilSectionIsVisible(WebElement section) {
         wait.until(d -> {
             try {
@@ -97,18 +98,22 @@ public class MainPage extends BasePage {
         });
     }
 
+    @Step("Проверка отображения раздела 'Булки'")
     public boolean isBunsSectionDisplayed() {
         return isElementVisible(bunsSection);
     }
 
+    @Step("Проверка отображения раздела 'Соусы'")
     public boolean isSaucesSectionDisplayed() {
         return isElementVisible(saucesSection);
     }
 
+    @Step("Проверка отображения раздела 'Начинки'")
     public boolean isFillingsSectionDisplayed() {
         return isElementVisible(fillingsSection);
     }
 
+    @Step("Проверка загрузки главной страницы")
     public boolean isMainPageLoaded() {
         return isElementVisible(mainHeader);
     }
@@ -126,23 +131,25 @@ public class MainPage extends BasePage {
         return fillingsSection;
     }
 
-    // Проверка активности табов
+    @Step("Проверка активности таба 'Булки'")
     public boolean isBunsTabActive() {
         String className = bunsTab.getAttribute("class");
         return className != null && className.contains("tab_tab_type_current__");
     }
 
+    @Step("Проверка активности таба 'Соусы'")
     public boolean isSaucesTabActive() {
         String className = saucesTab.getAttribute("class");
         return className != null && className.contains("tab_tab_type_current__");
     }
 
+    @Step("Проверка активности таба 'Начинки'")
     public boolean isFillingsTabActive() {
         String className = fillingsTab.getAttribute("class");
         return className != null && className.contains("tab_tab_type_current__");
     }
 
-    // Метод для проверки, что раздел находится в видимой области
+    @Step("Проверка нахождения раздела в области видимости")
     public boolean isSectionInViewport(WebElement section) {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         return (Boolean) js.executeScript(

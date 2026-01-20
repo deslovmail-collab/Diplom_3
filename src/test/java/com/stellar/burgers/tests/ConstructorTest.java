@@ -1,28 +1,26 @@
 package com.stellar.burgers.tests;
 
 import com.stellar.burgers.BaseTest;
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
 import static org.junit.Assert.assertTrue;
 
 public class ConstructorTest extends BaseTest {
 
     @Test
+    @DisplayName("Проверка активации табов при скролле вниз")
+    @Description("Тест проверяет, что при скролле к разделам 'Соусы' и 'Начинки' соответствующие табы становятся активными")
     public void testScrollDownAndCheckTabActivation() {
         ensureLoggedOut();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.urlToBe("https://stellarburgers.education-services.ru/"));
-
-        JavascriptExecutor js = (JavascriptExecutor) driver;
 
         // 1. Проверяем начальное состояние - активны "Булки"
         assertTrue("Начальное состояние: таб 'Булки' должен быть активным",
                 mainPage.isBunsTabActive());
 
         // 2. Скроллим до раздела "Соусы"
+        JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView(true);", mainPage.getSaucesSection());
 
         // Ждем и проверяем, что таб "Соусы" стал активным
@@ -40,10 +38,10 @@ public class ConstructorTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Проверка активации табов при скролле вверх")
+    @Description("Тест проверяет, что при скролле от 'Начинок' к 'Соусам' и 'Булкам' соответствующие табы становятся активными")
     public void testScrollUpAndCheckTabActivation() {
         ensureLoggedOut();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.urlToBe("https://stellarburgers.education-services.ru/"));
 
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
@@ -67,4 +65,4 @@ public class ConstructorTest extends BaseTest {
         assertTrue("После скролла вверх к 'Булкам' таб 'Булки' должен стать активным",
                 mainPage.isBunsTabActive());
     }
-    }
+}
