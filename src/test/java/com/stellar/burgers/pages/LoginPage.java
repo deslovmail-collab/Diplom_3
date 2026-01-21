@@ -83,4 +83,9 @@ public class LoginPage extends BasePage {
     public boolean isErrorDisplayed() {
         return isElementVisibleWithTimeout(errorMessage, 3);
     }
+
+    @Step("Проверка, что текущий URL содержит {urlPart}")
+    public boolean isUrlContains(String urlPart) {
+        return getCurrentUrl().contains(urlPart);
+    }
 }

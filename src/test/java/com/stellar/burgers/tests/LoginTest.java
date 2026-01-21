@@ -1,7 +1,9 @@
 package com.stellar.burgers.tests;
 
 import com.stellar.burgers.BaseTest;
+import com.stellar.burgers.config.AppConfig;
 import io.qameta.allure.Description;
+import io.qameta.allure.Step;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Before;
 import org.junit.Test;
@@ -32,7 +34,6 @@ public class LoginTest extends BaseTest {
 
     @Before
     public void setUpTest() {
-        // Создаем тестового пользователя через API
         createUserViaApi();
     }
 
@@ -41,7 +42,14 @@ public class LoginTest extends BaseTest {
     @Description("Тест проверяет возможность авторизации с главной страницы, из личного кабинета, со страницы регистрации и восстановления пароля")
     public void testLoginFromDifferentLocations() {
         ensureLoggedOut();
+        navigateToLoginPageBasedOnMethod();
+        verifyLoginPageLoaded();
+        performLogin();
+        verifySuccessfulLogin();
+    }
 
+    @Step("Навигация на страницу входа из места: {loginMethod}")
+    private void navigateToLoginPageBasedOnMethod() {
         switch (loginMethod) {
             case "main_page_button":
                 mainPage.clickLoginButton();
@@ -50,33 +58,45 @@ public class LoginTest extends BaseTest {
                 mainPage.clickPersonalAccountButton();
                 break;
             case "registration_form":
-                mainPage.clickLoginButton();
-                loginPage.clickRegisterLink();
-                wait.until(d -> driver.getCurrentUrl().contains("/register"));
-                registerPage.clickLoginLink();
+                navigateThroughRegistrationForm();
                 break;
             case "forgot_password_form":
-                mainPage.clickLoginButton();
-                loginPage.clickForgotPasswordLink();
-                wait.until(d -> driver.getCurrentUrl().contains("/forgot-password"));
-                forgotPasswordPage.clickLoginLink();
+                navigateThroughForgotPasswordForm();
                 break;
         }
+    }
 
-        // Ожидаем загрузки страницы входа
-        wait.until(d -> driver.getCurrentUrl().contains("/login"));
+    @Step("Навигация через форму регистрации")
+    private void navigateThroughRegistrationForm() {
+        mainPage.clickLoginButton();
+        loginPage.clickRegisterLink();
+        registerPage.waitForUrlContains("/register");
+        registerPage.clickLoginLink();
+    }
 
-        // Проверка, что страница входа открыта
+    @Step("Навигация через форму восстановления пароля")
+    private void navigateThroughForgotPasswordForm() {
+        mainPage.clickLoginButton();
+        loginPage.clickForgotPasswordLink();
+        forgotPasswordPage.waitForUrlContains("/forgot-password");
+        forgotPasswordPage.clickLoginLink();
+    }
+
+    @Step("Проверка загрузки страницы входа")
+    private void verifyLoginPageLoaded() {
+        loginPage.waitForUrlContains("/login");
         assertTrue("Страница входа не загружена",
                 loginPage.isLoginPageLoaded());
+    }
 
-        // Выполнение входа
+    @Step("Выполнение входа с email: {testEmail}")
+    private void performLogin() {
         loginPage.login(testEmail, testPassword);
+    }
 
-        // Ожидаем перенаправления на главную страницу
-        wait.until(d -> driver.getCurrentUrl().equals(BASE_URL + "/"));
-
-        // Проверка успешного входа
+    @Step("Проверка успешного входа")
+    private void verifySuccessfulLogin() {
+        mainPage.waitForUrlToBe(AppConfig.BASE_URL + "/");
         assertTrue("После входа не произошло перенаправление на главную страницу",
                 mainPage.isMainPageLoaded());
     }

@@ -72,30 +72,33 @@ public class MainPage extends BasePage {
     @Step("Клик по табу 'Булки'")
     public void clickBunsTab() {
         waitAndClick(bunsTab);
+        wait.until(d -> isBunsTabActive()); // Ждем активации таба
         waitUntilSectionIsVisible(bunsSection);
     }
 
     @Step("Клик по табу 'Соусы'")
     public void clickSaucesTab() {
         waitAndClick(saucesTab);
+        wait.until(d -> isSaucesTabActive()); // Ждем активации таба
         waitUntilSectionIsVisible(saucesSection);
     }
 
     @Step("Клик по табу 'Начинки'")
     public void clickFillingsTab() {
         waitAndClick(fillingsTab);
+        wait.until(d -> isFillingsTabActive()); // Ждем активации таба
         waitUntilSectionIsVisible(fillingsSection);
+    }
+
+    @Step("Скролл к элементу")
+    public void scrollToElement(WebElement element) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView(true);", element);
     }
 
     @Step("Ожидание видимости раздела")
     private void waitUntilSectionIsVisible(WebElement section) {
-        wait.until(d -> {
-            try {
-                return section.isDisplayed() && section.getLocation().getY() > 0;
-            } catch (Exception e) {
-                return false;
-            }
-        });
+        wait.until(d -> section.isDisplayed() && section.getLocation().getY() > 0);
     }
 
     @Step("Проверка отображения раздела 'Булки'")
@@ -147,6 +150,36 @@ public class MainPage extends BasePage {
     public boolean isFillingsTabActive() {
         String className = fillingsTab.getAttribute("class");
         return className != null && className.contains("tab_tab_type_current__");
+    }
+
+    @Step("Ожидание активности таба 'Соусы'")
+    public void waitForSaucesTabActive() {
+        wait.until(d -> isSaucesTabActive());
+    }
+
+    @Step("Ожидание активности таба 'Начинки'")
+    public void waitForFillingsTabActive() {
+        wait.until(d -> isFillingsTabActive());
+    }
+
+    @Step("Ожидание активности таба 'Булки'")
+    public void waitForBunsTabActive() {
+        wait.until(d -> isBunsTabActive());
+    }
+
+    @Step("Скролл к разделу 'Булки'")
+    public void scrollToBunsSection() {
+        scrollToElement(bunsSection);
+    }
+
+    @Step("Скролл к разделу 'Соусы'")
+    public void scrollToSaucesSection() {
+        scrollToElement(saucesSection);
+    }
+
+    @Step("Скролл к разделу 'Начинки'")
+    public void scrollToFillingsSection() {
+        scrollToElement(fillingsSection);
     }
 
     @Step("Проверка нахождения раздела в области видимости")

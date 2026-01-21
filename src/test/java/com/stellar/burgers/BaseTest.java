@@ -1,6 +1,7 @@
 package com.stellar.burgers;
 
 import com.stellar.burgers.api.UserApiClient;
+import com.stellar.burgers.config.AppConfig;
 import com.stellar.burgers.pages.*;
 import com.stellar.burgers.utils.AuthHelper;
 import com.stellar.burgers.utils.BrowserFactory;
@@ -28,12 +29,6 @@ public class BaseTest {
     protected String testName;
     protected String accessToken;
 
-    protected final String BASE_URL = "https://stellarburgers.education-services.ru";
-    protected final String LOGIN_URL = BASE_URL + "/login";
-    protected final String REGISTER_URL = BASE_URL + "/register";
-    protected final String FORGOT_PASSWORD_URL = BASE_URL + "/forgot-password";
-    protected final String PROFILE_URL = BASE_URL + "/account/profile";
-
     @Before
     public void setUp() {
         driver = BrowserFactory.createChromeDriver();
@@ -50,7 +45,7 @@ public class BaseTest {
 
         // Очищаем состояние перед каждым тестом
         authHelper.clearBrowserData();
-        driver.get(BASE_URL);
+        driver.get(AppConfig.BASE_URL);
     }
 
     @After
@@ -76,7 +71,7 @@ public class BaseTest {
     // Хелпер методы для тестов
     protected void ensureLoggedOut() {
         authHelper.clearBrowserData();
-        driver.get(BASE_URL);
+        driver.get(AppConfig.BASE_URL);
     }
 
     protected void createUserViaApi() {

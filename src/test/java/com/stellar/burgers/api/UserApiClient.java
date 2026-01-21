@@ -7,11 +7,11 @@ public class UserApiClient {
     private static final String BASE_URL = "https://stellarburgers.education-services.ru";
 
     public Response createUser(String email, String password, String name) {
+        User user = new User(email, password, name);
         return given()
                 .header("Content-type", "application/json")
                 .baseUri(BASE_URL)
-                .body(String.format("{\"email\": \"%s\", \"password\": \"%s\", \"name\": \"%s\"}",
-                        email, password, name))
+                .body(user)
                 .when()
                 .post("/api/auth/register");
     }
@@ -25,10 +25,11 @@ public class UserApiClient {
     }
 
     public Response loginUser(String email, String password) {
+        User user = new User(email, password);
         return given()
                 .header("Content-type", "application/json")
                 .baseUri(BASE_URL)
-                .body(String.format("{\"email\": \"%s\", \"password\": \"%s\"}", email, password))
+                .body(user)
                 .when()
                 .post("/api/auth/login");
     }

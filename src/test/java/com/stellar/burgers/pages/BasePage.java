@@ -48,4 +48,19 @@ public class BasePage {
             return false;
         }
     }
+
+    @Step("Ожидание URL содержащего {urlPart}")
+    public void waitForUrlContains(String urlPart) {
+        wait.until(ExpectedConditions.urlContains(urlPart));
+    }
+
+    @Step("Ожидание точного URL {expectedUrl}")
+    public void waitForUrlToBe(String expectedUrl) {
+        wait.until(ExpectedConditions.urlToBe(expectedUrl));
+    }
+
+    @Step("Получение текущего URL")
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
 }
